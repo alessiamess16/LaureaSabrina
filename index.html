@@ -11,13 +11,22 @@
 /* Keep the embedded player at a desktop-sized viewport on small screens. */
 .player{overflow:hidden;container-type:inline-size}
 .player iframe{position:absolute;inset:0; width:100%;height:100%;border-radius:0;transform-origin:top left}
-@media(max-width:600px){.player iframe{width:800px;height:450px;max-width:none;transform:scale(var(--player-scale,0.45))}}
+@media(max-width:600px){.player iframe{width:640px;height:360px;max-width:none;transform:scale(var(--player-scale,0.45))}}
+
+.expand{border:1px solid #b1515d;background:transparent;color:#5a1f19;border-radius:20px;padding:8px 14px;font:13px system-ui;cursor:pointer;margin-top:12px}.player.expanded{aspect-ratio:4/3}@media(max-width:600px){.player.expanded iframe{height:480px}}@media(min-width:601px){.expand{display:none}}
 </style>
 </head>
-<body><main><p class="eyebrow">Laurea Sabrina - 10.12.2026</p><h1>Gli artisti all'opera</h1><div class="player"><iframe src="https://drive.google.com/file/d/1gA21yIp01yUlePpiDagtN99ZZ9UsyF0d/preview" title="Gli artisti all’opera – video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><p><a class="fallback" href="https://drive.google.com/file/d/1gA21yIp01yUlePpiDagtN99ZZ9UsyF0d/view" target="_blank" rel="noopener noreferrer">Problemi con il lettore? Apri il video</a></p><p>Certi ricordi non entrano in un bigliettino.</p><span class="heart" aria-hidden="true">♥</span></main><script>
+<body><main><p class="eyebrow">Laurea Sabrina - 10.12.2026</p><h1>Gli artisti all'opera</h1><div class="player"><iframe src="https://drive.google.com/file/d/1gA21yIp01yUlePpiDagtN99ZZ9UsyF0d/preview" title="Gli artisti all’opera – video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><button class="expand" type="button" aria-pressed="false">Espandi lettore</button><p><a class="fallback" href="https://drive.google.com/file/d/1gA21yIp01yUlePpiDagtN99ZZ9UsyF0d/view" target="_blank" rel="noopener noreferrer">Problemi con il lettore? Apri il video</a></p><p>Certi ricordi non entrano in un bigliettino.</p><span class="heart" aria-hidden="true">♥</span></main><script>
 const player = document.querySelector('.player');
-function resizePlayer(){player.style.setProperty('--player-scale', player.clientWidth / 800);}
+function resizePlayer(){player.style.setProperty('--player-scale', player.clientWidth / 640);}
 resizePlayer();
+const expand = document.querySelector('.expand');
+expand.addEventListener('click', () => {
+ const active = player.classList.toggle('expanded');
+ expand.setAttribute('aria-pressed', String(active));
+ expand.textContent = active ? 'Riduci lettore' : 'Espandi lettore';
+ resizePlayer();
+});
 new ResizeObserver(resizePlayer).observe(player);
 </script></body>
 </html>
